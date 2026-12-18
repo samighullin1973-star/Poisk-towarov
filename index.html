@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поиск товаров</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: Arial, sans-serif;
+      color: #202124;
+      background: #f4f6f8;
+    }
+    main {
+      max-width: 520px;
+      margin: 40px auto;
+      padding: 24px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 8px 28px #18223012;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { color: #5f6368; line-height: 1.5; }
+    form { display: flex; gap: 8px; margin: 22px 0; }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid #d5d9df;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    button, .shop-link {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    form button { width: auto; background: #303f9f; }
+    .shop-link { margin-top: 12px; }
+    .ozon { background: #005bff; }
+    .wb { background: #cb11ab; }
+    #results { display: none; }
+    .note { margin-top: 20px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Найти товар</h1>
+    <p>Введи название — откроем поиск на маркетплейсах.</p>
+
+    <form id="searchForm">
+      <input id="query" type="search" placeholder="Например, Xiaomi 11T" required>
+      <button type="submit">Найти</button>
+    </form>
+
+    <section id="results">
+      <p id="searchTitle"></p>
+      <a id="ozonLink" class="shop-link ozon" target="_blank" rel="noopener">
+        Искать на Ozon
+      </a>
+      <a id="wbLink" class="shop-link wb" target="_blank" rel="noopener">
+        Искать на Wildberries
+      </a>
+    </section>
+
+    <p class="note">
+      Пробная версия: она открывает поиск магазинов, но пока не сравнивает цены внутри приложения.
+    </p>
+  </main>
+
+  <script>
+    const form = document.getElementById("searchForm");
+    const input = document.getElementById("query");
+    const results = document.getElementById("results");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const query = input.value.trim();
+      if (!query) return;
+
+      const encodedQuery = encodeURIComponent(query);
+      document.getElementById("searchTitle").textContent =
+        `Поиск по запросу: «${query}»`;
+      document.getElementById("ozonLink").href =
+        `https://www.ozon.ru/search/?text=${encodedQuery}`;
+      document.getElementById("wbLink").href =
+        `https://www.wildberries.ru/catalog/0/search.aspx?search=${encodedQuery}`;
+      results.style.display = "block";
+    });
+  </script>
+</body>
+</html>
